@@ -1,0 +1,44 @@
+{
+  "dataset_name": "Real_IaC_Checkov_Findings",
+  "description": "Normalized real Terraform security findings harvested from public GitHub repositories",
+  "total_raw_failed_checks": 1146,
+  "duplicate_findings_detected": 0,
+  "total_normalized_findings": 1146,
+  "deduplication_ratio": 1.0,
+  "repository_distribution": {
+    "terraform-aws-iam": 324,
+    "terraform-aws-rds": 132,
+    "terraform-aws-s3-bucket": 170,
+    "terraform-aws-security-group": 11,
+    "terraform-aws-vpc": 42,
+    "terragoat": 467
+  },
+  "severity_distribution": {
+    "UNSPECIFIED": 1146
+  },
+  "resource_group_distribution": {
+    "iam": 323,
+    "other": 379,
+    "s3": 207,
+    "security_group": 39,
+    "rds": 191,
+    "ebs": 7
+  },
+  "category_distribution": {
+    "iam_privilege": 27,
+    "other": 748,
+    "general_hygiene": 175,
+    "encryption": 114,
+    "public_access": 16,
+    "network_exposure": 66
+  },
+  "unknown_context_encoding": {
+    "env_tier": -1,
+    "data_sensitivity": -1,
+    "business_criticality": -1,
+    "is_production": 0,
+    "has_sensitive_data": 0,
+    "compliance_scope": 0,
+    "context_is_provided": 0
+  }
+}

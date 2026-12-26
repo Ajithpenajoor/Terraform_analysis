@@ -1,0 +1,19 @@
+{
+  "dataset_name": "Synthetic_IaC_Misconfiguration_Risk_Training_Dataset",
+  "is_synthetic": true,
+  "sample_count": 1500,
+  "random_seed": 42,
+  "tier_distribution": {
+    "CRITICAL": 561,
+    "HIGH": 381,
+    "MEDIUM": 284,
+    "LOW": 274
+  },
+  "sample_type_distribution": {
+    "standard_synthetic": 1050,
+    "contextually_demoted": 225,
+    "contextually_elevated": 225
+  },
+  "mean_risk_score": 62.11,
+  "std_risk_score": 26.08
+}

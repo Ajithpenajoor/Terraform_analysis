@@ -1,0 +1,2 @@
+# Placeholder to keep the backend/models directory tracked in git.
+# Model binaries (*.xgb, *.joblib) and schema definitions will be persisted here during Phase 5.

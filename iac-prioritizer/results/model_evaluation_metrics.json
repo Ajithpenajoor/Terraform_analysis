@@ -1,0 +1,209 @@
+{
+  "evaluation_name": "IaC_Risk_Prioritization_Comparative_Evaluation",
+  "held_out_test_samples": 364,
+  "total_test_high_risk_targets": 205,
+  "classification_metrics": {
+    "proposed_xgboost_with_context": {
+      "macro_f1": 0.8165,
+      "per_class": {
+        "LOW": {
+          "precision": 0.9219,
+          "recall": 0.8429,
+          "f1_score": 0.8806,
+          "support": 70
+        },
+        "MEDIUM": {
+          "precision": 0.7582,
+          "recall": 0.7753,
+          "f1_score": 0.7667,
+          "support": 89
+        },
+        "HIGH": {
+          "precision": 0.6875,
+          "recall": 0.7143,
+          "f1_score": 0.7006,
+          "support": 77
+        },
+        "CRITICAL": {
+          "precision": 0.9147,
+          "recall": 0.9219,
+          "f1_score": 0.9183,
+          "support": 128
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "LOW",
+          "MEDIUM",
+          "HIGH",
+          "CRITICAL"
+        ],
+        "matrix": [
+          [
+            59,
+            11,
+            0,
+            0
+          ],
+          [
+            5,
+            69,
+            15,
+            0
+          ],
+          [
+            0,
+            11,
+            55,
+            11
+          ],
+          [
+            0,
+            0,
+            10,
+            118
+          ]
+        ]
+      }
+    },
+    "sast_only_xgboost_baseline": {
+      "macro_f1": 0.5401,
+      "per_class": {
+        "LOW": {
+          "precision": 0.7313,
+          "recall": 0.7,
+          "f1_score": 0.7153,
+          "support": 70
+        },
+        "MEDIUM": {
+          "precision": 0.4545,
+          "recall": 0.4494,
+          "f1_score": 0.452,
+          "support": 89
+        },
+        "HIGH": {
+          "precision": 0.3387,
+          "recall": 0.2727,
+          "f1_score": 0.3022,
+          "support": 77
+        },
+        "CRITICAL": {
+          "precision": 0.6463,
+          "recall": 0.7422,
+          "f1_score": 0.6909,
+          "support": 128
+        }
+      }
+    }
+  },
+  "ranking_evaluation": {
+    "checkov_base_severity": {
+      "k_10": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.0488,
+        "ndcg_at_k": 0.7877
+      },
+      "k_25": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.122,
+        "ndcg_at_k": 0.8139
+      },
+      "k_50": {
+        "precision_at_k": 0.84,
+        "recall_at_k": 0.2049,
+        "ndcg_at_k": 0.7386
+      }
+    },
+    "documented_rule_based": {
+      "k_10": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.0488,
+        "ndcg_at_k": 1.0
+      },
+      "k_25": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.122,
+        "ndcg_at_k": 1.0
+      },
+      "k_50": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.2439,
+        "ndcg_at_k": 0.976
+      }
+    },
+    "xgboost_sast_only": {
+      "k_10": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.0488,
+        "ndcg_at_k": 1.0
+      },
+      "k_25": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.122,
+        "ndcg_at_k": 1.0
+      },
+      "k_50": {
+        "precision_at_k": 0.96,
+        "recall_at_k": 0.2341,
+        "ndcg_at_k": 0.9734
+      }
+    },
+    "xgboost_with_context": {
+      "k_10": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.0488,
+        "ndcg_at_k": 1.0
+      },
+      "k_25": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.122,
+        "ndcg_at_k": 1.0
+      },
+      "k_50": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.2439,
+        "ndcg_at_k": 1.0
+      }
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "num__env_tier",
+      "importance": 0.1872
+    },
+    {
+      "feature": "num__data_sensitivity",
+      "importance": 0.1733
+    },
+    {
+      "feature": "num__scanner_severity_num",
+      "importance": 0.1158
+    },
+    {
+      "feature": "cat__finding_category_general_hygiene",
+      "importance": 0.0762
+    },
+    {
+      "feature": "cat__finding_category_encryption",
+      "importance": 0.0601
+    },
+    {
+      "feature": "num__resource_finding_density",
+      "importance": 0.0592
+    },
+    {
+      "feature": "num__compliance_scope",
+      "importance": 0.055
+    },
+    {
+      "feature": "num__is_internet_exposed_evidence",
+      "importance": 0.0462
+    }
+  ],
+  "dataset_limitations": [
+    "Dataset is synthetically generated based on structured cybersecurity risk heuristics rather than real-world enterprise telemetry.",
+    "SAST indicators are derived from static Checkov AST checks and do not model runtime exploitability or active threat actor interest.",
+    "Contextual metadata is statically simulated; production deployments would require dynamic integration with CMDB, cloud asset inventories, or identity governance platforms.",
+    "Metrics reflect the model's ability to learn and rank according to the formalized risk rules, and should not be interpreted as empirical proof of effectiveness on uncurated live environments."
+  ]
+}

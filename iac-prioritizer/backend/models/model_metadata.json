@@ -1,0 +1,191 @@
+{
+  "model_version": "1.0.0",
+  "algorithm": "XGBClassifier",
+  "trained_timestamp": "2026-10-19T11:52:11Z",
+  "random_seed": 42,
+  "sample_counts": {
+    "total": 1500,
+    "train": 1136,
+    "test": 364
+  },
+  "best_hyperparameters": {
+    "learning_rate": 0.1,
+    "max_depth": 5,
+    "n_estimators": 100,
+    "subsample": 1.0
+  },
+  "train_cv_f1_macro": 0.7057,
+  "test_f1_macro": 0.8165,
+  "training_duration_seconds": 6.82,
+  "classification_report": {
+    "LOW": {
+      "precision": 0.921875,
+      "recall": 0.8428571428571429,
+      "f1-score": 0.8805970149253731,
+      "support": 70.0
+    },
+    "MEDIUM": {
+      "precision": 0.7582417582417582,
+      "recall": 0.7752808988764045,
+      "f1-score": 0.7666666666666667,
+      "support": 89.0
+    },
+    "HIGH": {
+      "precision": 0.6875,
+      "recall": 0.7142857142857143,
+      "f1-score": 0.7006369426751592,
+      "support": 77.0
+    },
+    "CRITICAL": {
+      "precision": 0.9147286821705426,
+      "recall": 0.921875,
+      "f1-score": 0.9182879377431906,
+      "support": 128.0
+    },
+    "accuracy": 0.8269230769230769,
+    "macro avg": {
+      "precision": 0.8205863601030752,
+      "recall": 0.8135746890048154,
+      "f1-score": 0.8165471405025974,
+      "support": 364.0
+    },
+    "weighted avg": {
+      "precision": 0.8297734554982031,
+      "recall": 0.8269230769230769,
+      "f1-score": 0.827925892844025,
+      "support": 364.0
+    }
+  },
+  "top_feature_importance": [
+    {
+      "feature": "num__env_tier",
+      "importance": 0.1872
+    },
+    {
+      "feature": "num__data_sensitivity",
+      "importance": 0.1733
+    },
+    {
+      "feature": "num__scanner_severity_num",
+      "importance": 0.1158
+    },
+    {
+      "feature": "cat__finding_category_general_hygiene",
+      "importance": 0.0762
+    },
+    {
+      "feature": "cat__finding_category_encryption",
+      "importance": 0.0601
+    },
+    {
+      "feature": "num__resource_finding_density",
+      "importance": 0.0592
+    },
+    {
+      "feature": "num__compliance_scope",
+      "importance": 0.055
+    },
+    {
+      "feature": "num__is_internet_exposed_evidence",
+      "importance": 0.0462
+    }
+  ],
+  "all_feature_importance": [
+    {
+      "feature": "num__env_tier",
+      "importance": 0.1872
+    },
+    {
+      "feature": "num__data_sensitivity",
+      "importance": 0.1733
+    },
+    {
+      "feature": "num__scanner_severity_num",
+      "importance": 0.1158
+    },
+    {
+      "feature": "cat__finding_category_general_hygiene",
+      "importance": 0.0762
+    },
+    {
+      "feature": "cat__finding_category_encryption",
+      "importance": 0.0601
+    },
+    {
+      "feature": "num__resource_finding_density",
+      "importance": 0.0592
+    },
+    {
+      "feature": "num__compliance_scope",
+      "importance": 0.055
+    },
+    {
+      "feature": "num__is_internet_exposed_evidence",
+      "importance": 0.0462
+    },
+    {
+      "feature": "num__lines_of_code",
+      "importance": 0.0431
+    },
+    {
+      "feature": "num__business_criticality",
+      "importance": 0.042
+    },
+    {
+      "feature": "cat__resource_type_group_ebs",
+      "importance": 0.0305
+    },
+    {
+      "feature": "cat__resource_type_group_security_group",
+      "importance": 0.0292
+    },
+    {
+      "feature": "cat__resource_type_group_s3",
+      "importance": 0.0273
+    },
+    {
+      "feature": "cat__finding_category_public_access",
+      "importance": 0.0196
+    },
+    {
+      "feature": "cat__resource_type_group_iam",
+      "importance": 0.019
+    },
+    {
+      "feature": "cat__resource_type_group_rds",
+      "importance": 0.0164
+    },
+    {
+      "feature": "cat__finding_category_iam_privilege",
+      "importance": 0.0
+    },
+    {
+      "feature": "cat__finding_category_network_exposure",
+      "importance": 0.0
+    },
+    {
+      "feature": "num__scanner_severity_unspecified",
+      "importance": 0.0
+    },
+    {
+      "feature": "num__is_encryption_missing_evidence",
+      "importance": 0.0
+    },
+    {
+      "feature": "num__is_iam_wildcard_evidence",
+      "importance": 0.0
+    },
+    {
+      "feature": "num__is_production",
+      "importance": 0.0
+    },
+    {
+      "feature": "num__has_sensitive_data",
+      "importance": 0.0
+    },
+    {
+      "feature": "num__context_is_provided",
+      "importance": 0.0
+    }
+  ]
+}

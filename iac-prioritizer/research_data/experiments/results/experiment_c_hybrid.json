@@ -1,0 +1,176 @@
+{
+  "experiment_id": "EXPERIMENT_C",
+  "experiment_name": "Hybrid Training (Synthetic + Unseen Real Repos)",
+  "training_data": "Synthetic Data + Real Findings from Train Repositories",
+  "training_sample_count": 1252,
+  "training_repositories": [
+    "terraform-aws-iam",
+    "terraform-aws-rds",
+    "terraform-aws-security-group",
+    "terragoat"
+  ],
+  "training_repository_count": 4,
+  "test_data": "Unseen Real Repositories (Disjoint from Train)",
+  "test_sample_count": 64,
+  "test_repositories": [
+    "terraform-aws-s3-bucket",
+    "terraform-aws-vpc"
+  ],
+  "test_repository_count": 2,
+  "full_context_evaluation": {
+    "model_name": "Full-Context XGBoost",
+    "sample_count": 64,
+    "macro_metrics": {
+      "precision": 0.241,
+      "recall": 0.3462,
+      "f1_score": 0.2729
+    },
+    "per_class_metrics": {
+      "LOW": {
+        "precision": 0.5094,
+        "recall": 1.0,
+        "f1_score": 0.675,
+        "support": 27
+      },
+      "MEDIUM": {
+        "precision": 0.4545,
+        "recall": 0.3846,
+        "f1_score": 0.4167,
+        "support": 13
+      },
+      "HIGH": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 18
+      },
+      "CRITICAL": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 6
+      }
+    },
+    "confusion_matrix": [
+      [
+        27,
+        0,
+        0,
+        0
+      ],
+      [
+        8,
+        5,
+        0,
+        0
+      ],
+      [
+        12,
+        6,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0,
+        0
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "LOW",
+      "MEDIUM",
+      "HIGH",
+      "CRITICAL"
+    ],
+    "ranking_metrics": {
+      "precision_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "ndcg_at_5": 0.1429,
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.2083,
+      "ndcg_at_10": 0.288,
+      "precision_at_20": 0.3,
+      "recall_at_20": 0.25,
+      "ndcg_at_20": 0.2496
+    }
+  },
+  "sast_only_evaluation": {
+    "model_name": "SAST-Only Baseline",
+    "sample_count": 64,
+    "macro_metrics": {
+      "precision": 0.1284,
+      "recall": 0.1656,
+      "f1_score": 0.1386
+    },
+    "per_class_metrics": {
+      "LOW": {
+        "precision": 0.25,
+        "recall": 0.2222,
+        "f1_score": 0.2353,
+        "support": 27
+      },
+      "MEDIUM": {
+        "precision": 0.1923,
+        "recall": 0.3846,
+        "f1_score": 0.2564,
+        "support": 13
+      },
+      "HIGH": {
+        "precision": 0.0714,
+        "recall": 0.0556,
+        "f1_score": 0.0625,
+        "support": 18
+      },
+      "CRITICAL": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 6
+      }
+    },
+    "confusion_matrix": [
+      [
+        6,
+        10,
+        11,
+        0
+      ],
+      [
+        7,
+        5,
+        1,
+        0
+      ],
+      [
+        11,
+        6,
+        1,
+        0
+      ],
+      [
+        0,
+        5,
+        1,
+        0
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "LOW",
+      "MEDIUM",
+      "HIGH",
+      "CRITICAL"
+    ],
+    "ranking_metrics": {
+      "precision_at_5": 0.2,
+      "recall_at_5": 0.0417,
+      "ndcg_at_5": 0.1454,
+      "precision_at_10": 0.1,
+      "recall_at_10": 0.0417,
+      "ndcg_at_10": 0.1579,
+      "precision_at_20": 0.5,
+      "recall_at_20": 0.4167,
+      "ndcg_at_20": 0.4341
+    }
+  }
+}

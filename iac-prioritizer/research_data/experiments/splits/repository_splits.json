@@ -1,0 +1,41 @@
+{
+  "split_timestamp": "2026-11-28T10:42:10.300861+00:00",
+  "methodology": "Leave-Repositories-Out (LRO) Grouped Split",
+  "train_repositories": [
+    "terraform-aws-iam",
+    "terraform-aws-rds",
+    "terraform-aws-security-group",
+    "terragoat"
+  ],
+  "test_repositories": [
+    "terraform-aws-s3-bucket",
+    "terraform-aws-vpc"
+  ],
+  "synthetic_train_count": 1136,
+  "synthetic_test_count": 364,
+  "real_train_count": 116,
+  "real_test_count": 64,
+  "hybrid_train_total_count": 1252,
+  "real_test_repository_breakdown": {
+    "terraform-aws-s3-bucket": 40,
+    "terraform-aws-vpc": 24
+  },
+  "real_test_class_distribution": {
+    "LOW": 27,
+    "HIGH": 18,
+    "MEDIUM": 13,
+    "CRITICAL": 6
+  },
+  "real_train_repository_breakdown": {
+    "terragoat": 45,
+    "terraform-aws-iam": 35,
+    "terraform-aws-rds": 25,
+    "terraform-aws-security-group": 11
+  },
+  "real_train_class_distribution": {
+    "LOW": 60,
+    "HIGH": 39,
+    "MEDIUM": 12,
+    "CRITICAL": 5
+  }
+}

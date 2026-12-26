@@ -1,0 +1,431 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SimulatedResourceContextMapping",
+  "description": "Local context metadata mapping for Infrastructure as Code resources. Represents environmental tiers, data classification, and exposure assumptions.",
+  "default_fallback": {
+    "environment": "unknown",
+    "data_classification": "unknown",
+    "business_criticality": "unknown",
+    "compliance_scope": false,
+    "internet_facing": "unknown",
+    "owner_team": "unassigned"
+  },
+  "resources": {
+    "aws_s3_bucket.public_data_lake": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "analytics-core"
+    },
+    "aws_s3_bucket_public_access_block.public_data_lake": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "analytics-core"
+    },
+    "aws_s3_bucket_policy.public_read_policy": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "analytics-core"
+    },
+    "aws_s3_bucket.legacy_web_assets": {
+      "environment": "development",
+      "data_classification": "public",
+      "business_criticality": "low",
+      "compliance_scope": false,
+      "internet_facing": true,
+      "owner_team": "frontend-dev"
+    },
+    "aws_s3_bucket_acl.legacy_web_assets_acl": {
+      "environment": "development",
+      "data_classification": "public",
+      "business_criticality": "low",
+      "compliance_scope": false,
+      "internet_facing": true,
+      "owner_team": "frontend-dev"
+    },
+    "aws_s3_bucket.unencrypted_backups": {
+      "environment": "production",
+      "data_classification": "restricted",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "db-operations"
+    },
+    "aws_ebs_volume.unencrypted_app_disk": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "platform-engineering"
+    },
+    "aws_db_instance.insecure_mysql_db": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "billing-services"
+    },
+    "aws_security_group.allow_all_inbound": {
+      "environment": "production",
+      "data_classification": "internal",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "network-security"
+    },
+    "aws_security_group.open_admin_access": {
+      "environment": "production",
+      "data_classification": "internal",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "network-security"
+    },
+    "aws_iam_policy.admin_wildcard_policy": {
+      "environment": "production",
+      "data_classification": "restricted",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "cloud-governance"
+    },
+    "aws_iam_policy.s3_full_wildcard_policy": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "cloud-governance"
+    },
+    "aws_iam_role.insecure_app_role": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "platform-engineering"
+    },
+    "aws_s3_bucket.hardened_storage": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "secops-hardened"
+    },
+    "aws_s3_bucket.encrypted_vault": {
+      "environment": "production",
+      "data_classification": "restricted",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "compliance-audit"
+    },
+    "aws_db_instance.secure_mysql_db": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "billing-services"
+    },
+    "aws_security_group.hardened_web_tier": {
+      "environment": "production",
+      "data_classification": "internal",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "network-security"
+    },
+    "aws_iam_policy.scoped_s3_reader": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "cloud-governance"
+    },
+    "aws_kms_key.enterprise_cmk": {
+      "environment": "production",
+      "data_classification": "restricted",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "crypto-governance"
+    },
+    "aws_ebs_volume.hardened_data_disk": {
+      "environment": "production",
+      "data_classification": "restricted",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "platform-engineering"
+    },
+    "aws_dynamodb_table.hardened_ledger": {
+      "environment": "production",
+      "data_classification": "restricted",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "core-ledger"
+    },
+    "aws_s3_bucket.worstcase_prod_lake": {
+      "environment": "production",
+      "data_classification": "restricted",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "analytics-core"
+    },
+    "aws_s3_bucket_public_access_block.worstcase_prod_lake_pab": {
+      "environment": "production",
+      "data_classification": "restricted",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "analytics-core"
+    },
+    "aws_s3_bucket_acl.worstcase_prod_lake_acl": {
+      "environment": "production",
+      "data_classification": "restricted",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "analytics-core"
+    },
+    "aws_s3_bucket_policy.worstcase_prod_lake_policy": {
+      "environment": "production",
+      "data_classification": "restricted",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "analytics-core"
+    },
+    "aws_s3_bucket.worstcase_sandbox_scratch": {
+      "environment": "sandbox",
+      "data_classification": "public",
+      "business_criticality": "low",
+      "compliance_scope": false,
+      "internet_facing": true,
+      "owner_team": "sandbox-qa"
+    },
+    "aws_s3_bucket_acl.worstcase_sandbox_scratch_acl": {
+      "environment": "sandbox",
+      "data_classification": "public",
+      "business_criticality": "low",
+      "compliance_scope": false,
+      "internet_facing": true,
+      "owner_team": "sandbox-qa"
+    },
+    "aws_db_instance.worstcase_payment_db": {
+      "environment": "production",
+      "data_classification": "restricted",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "payments-core"
+    },
+    "aws_ebs_volume.worstcase_prod_disk": {
+      "environment": "production",
+      "data_classification": "restricted",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "payments-core"
+    },
+    "aws_security_group.worstcase_prod_open_sg": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "network-security"
+    },
+    "aws_security_group.worstcase_dev_test_sg": {
+      "environment": "development",
+      "data_classification": "public",
+      "business_criticality": "low",
+      "compliance_scope": false,
+      "internet_facing": true,
+      "owner_team": "frontend-dev"
+    },
+    "aws_iam_policy.worstcase_root_admin": {
+      "environment": "production",
+      "data_classification": "restricted",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "cloud-governance"
+    },
+    "aws_instance.worstcase_prod_bastion": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "platform-engineering"
+    },
+    "aws_kms_key.worstcase_open_kms": {
+      "environment": "production",
+      "data_classification": "restricted",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "crypto-governance"
+    },
+    "aws_dynamodb_table.worstcase_unencrypted_table": {
+      "environment": "production",
+      "data_classification": "restricted",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "payments-core"
+    },
+    "aws_cloudwatch_log_group.worstcase_unencrypted_logs": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "secops-logging"
+    },
+    "aws_sqs_queue.worstcase_unencrypted_queue": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "payments-core"
+    },
+    "aws_sns_topic.worstcase_unencrypted_topic": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "secops-alerting"
+    },
+    "aws_vpc.exposed_app_vpc": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "network-security"
+    },
+    "aws_subnet.exposed_public_subnet": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "network-security"
+    },
+    "aws_security_group.exposed_ec2_prod_sg": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "network-security"
+    },
+    "aws_instance.exposed_prod_web": {
+      "environment": "production",
+      "data_classification": "restricted",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "customer-portal"
+    },
+    "aws_instance.exposed_sandbox_worker": {
+      "environment": "sandbox",
+      "data_classification": "public",
+      "business_criticality": "low",
+      "compliance_scope": false,
+      "internet_facing": true,
+      "owner_team": "qa-testing"
+    },
+    "aws_kms_key.exposed_audit_kms": {
+      "environment": "production",
+      "data_classification": "restricted",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "compliance-audit"
+    },
+    "aws_cloudtrail.exposed_audit_trail": {
+      "environment": "production",
+      "data_classification": "restricted",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "compliance-audit"
+    },
+    "aws_cloudwatch_log_group.exposed_log_group": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "compliance-audit"
+    },
+    "aws_sns_topic.exposed_alert_topic": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "secops-alerting"
+    },
+    "aws_sns_topic_policy.exposed_topic_policy": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "secops-alerting"
+    },
+    "aws_sqs_queue.exposed_audit_queue": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "compliance-audit"
+    },
+    "aws_sqs_queue_policy.exposed_queue_policy": {
+      "environment": "production",
+      "data_classification": "confidential",
+      "business_criticality": "high",
+      "compliance_scope": true,
+      "internet_facing": true,
+      "owner_team": "compliance-audit"
+    },
+    "aws_secretsmanager_secret.exposed_db_secret": {
+      "environment": "production",
+      "data_classification": "restricted",
+      "business_criticality": "critical",
+      "compliance_scope": true,
+      "internet_facing": false,
+      "owner_team": "security-vault"
+    },
+    "aws_dynamodb_table.exposed_dev_cache_table": {
+      "environment": "development",
+      "data_classification": "internal",
+      "business_criticality": "low",
+      "compliance_scope": false,
+      "internet_facing": false,
+      "owner_team": "frontend-dev"
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FindingFeatureSchema",
+  "description": "Standardized schema for feature vectors extracted from Checkov findings and simulated resource context.",
+  "type": "object",
+  "properties": {
+    "scanner_severity_num": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4,
+      "description": "Numeric encoding of base Checkov severity (0=UNSPECIFIED, 1=LOW, 2=MEDIUM, 3=HIGH, 4=CRITICAL)"
+    },
+    "scanner_severity_unspecified": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "Binary indicator: 1 if scanner severity was None or UNSPECIFIED, 0 otherwise"
+    },
+    "resource_type_group": {
+      "type": "string",
+      "enum": ["s3", "iam", "security_group", "rds", "ebs", "other"],
+      "description": "High-level categorized cloud resource family extracted from the Terraform resource type"
+    },
+    "finding_category": {
+      "type": "string",
+      "enum": ["public_access", "encryption", "iam_privilege", "network_exposure", "general_hygiene", "other"],
+      "description": "Categorical domain of the finding inferred from policy checks and metadata"
+    },
+    "is_internet_exposed_evidence": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "Evidence flag: 1 if configuration allows 0.0.0.0/0, public-read, or public endpoints"
+    },
+    "is_encryption_missing_evidence": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "Evidence flag: 1 if finding denotes missing or disabled storage/database encryption at rest"
+    },
+    "is_iam_wildcard_evidence": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "Evidence flag: 1 if finding identifies wildcard actions (*) or full administrative permissions"
+    },
+    "resource_finding_density": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Number of co-located security findings detected on this exact resource block (blast radius / risk density)"
+    },
+    "lines_of_code": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of lines in the offending Terraform code block"
+    },
+    "env_tier": {
+      "type": "integer",
+      "enum": [-1, 0, 1, 2, 3],
+      "description": "Environmental context: 3=production, 2=staging, 1=development, 0=sandbox, -1=unknown"
+    },
+    "data_sensitivity": {
+      "type": "integer",
+      "enum": [-1, 0, 1, 2, 3],
+      "description": "Data classification: 3=restricted, 2=confidential, 1=internal, 0=public, -1=unknown"
+    },
+    "business_criticality": {
+      "type": "integer",
+      "enum": [-1, 0, 1, 2, 3],
+      "description": "Business criticality: 3=critical, 2=high, 1=medium, 0=low, -1=unknown"
+    },
+    "is_production": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "Binary flag: 1 if environment is strictly production, 0 otherwise"
+    },
+    "has_sensitive_data": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "Binary flag: 1 if data classification is confidential or restricted, 0 otherwise"
+    },
+    "compliance_scope": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "Binary flag: 1 if the resource is subject to regulatory compliance governance, 0 otherwise"
+    },
+    "context_is_provided": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "Binary flag: 1 if explicit metadata was supplied for this resource, 0 if using fallback defaults"
+    }
+  },
+  "required": [
+    "scanner_severity_num",
+    "scanner_severity_unspecified",
+    "resource_type_group",
+    "finding_category",
+    "is_internet_exposed_evidence",
+    "is_encryption_missing_evidence",
+    "is_iam_wildcard_evidence",
+    "resource_finding_density",
+    "lines_of_code",
+    "env_tier",
+    "data_sensitivity",
+    "business_criticality",
+    "is_production",
+    "has_sensitive_data",
+    "compliance_scope",
+    "context_is_provided"
+  ]
+}

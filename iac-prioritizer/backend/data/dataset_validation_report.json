@@ -1,0 +1,60 @@
+{
+  "report_timestamp": "2026-11-28T10:39:31.122156+00:00",
+  "validation_passed": true,
+  "synthetic_record_count": 1500,
+  "real_record_count": 1146,
+  "approved_real_label_count": 180,
+  "excluded_unlabelled_record_count": 966,
+  "hybrid_dataset_total_count": 1680,
+  "class_distribution": {
+    "CRITICAL": 572,
+    "HIGH": 438,
+    "LOW": 361,
+    "MEDIUM": 309
+  },
+  "data_source_distribution": {
+    "synthetic": 1500,
+    "real": 180
+  },
+  "missing_feature_count": {
+    "finding_id": 0,
+    "resource_type_group": 0,
+    "finding_category": 0,
+    "scanner_severity_num": 0,
+    "scanner_severity_unspecified": 0,
+    "is_internet_exposed_evidence": 0,
+    "is_encryption_missing_evidence": 0,
+    "is_iam_wildcard_evidence": 0,
+    "resource_finding_density": 0,
+    "lines_of_code": 0,
+    "env_tier": 0,
+    "data_sensitivity": 0,
+    "business_criticality": 0,
+    "is_production": 0,
+    "has_sensitive_data": 0,
+    "compliance_scope": 0,
+    "context_is_provided": 0,
+    "scenario_group": 0,
+    "data_source": 0,
+    "target_priority_tier": 0
+  },
+  "duplicate_finding_id_count": 0,
+  "duplicate_feature_vector_count": 266,
+  "scenario_groups_count": 88,
+  "resource_group_distribution": {
+    "s3": 691,
+    "security_group": 276,
+    "iam": 266,
+    "rds": 259,
+    "ebs": 134,
+    "other": 54
+  },
+  "finding_category_distribution": {
+    "encryption": 416,
+    "public_access": 367,
+    "network_exposure": 293,
+    "general_hygiene": 280,
+    "iam_privilege": 232,
+    "other": 92
+  }
+}
