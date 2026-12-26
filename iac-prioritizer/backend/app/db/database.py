@@ -14,6 +14,7 @@ class Base(DeclarativeBase):
     pass
 
 
+
 # Ensure data directory exists before establishing connection
 settings.DATA_DIR.mkdir(parents=True, exist_ok=True)
 
